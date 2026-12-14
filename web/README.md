@@ -4,6 +4,10 @@
 
 A working, entirely local art studio built with Vue 3, TypeScript, Vite, Canvas and Web Workers. Start with an original botanical illustration or choose a photo, watch simple marks evolve, scrub back to your favorite frame, and export that exact artwork as a PNG.
 
+Public website: **https://evopaint-ayazbayevd.ikindmani.chatgpt.site**
+
+GitHub branch: [`feature/evopaint`](https://github.com/AyazbayevD/AI-Assignment-2/tree/feature/evopaint) · [Pull request #1](https://github.com/AyazbayevD/AI-Assignment-2/pull/1) (targets `master`, not merged).
+
 The original Python files, `REPORT.pdf`, images and `results/` are historical references and have not been changed. Do **not** run the original `main.py` in the checkout: it overwrites its target and writes generations indefinitely. The checked-in `venv/` and caches are not used by this app.
 
 ## Run
@@ -25,7 +29,7 @@ npm run build
 npm run preview
 ```
 
-**Static output: `web/dist/`.** Deploy only the contents of that directory to a static HTTP(S) host. `base: './'` makes assets and worker bundles relative, including under a nested path such as `/evopaint/`. No server-side runtime, account, API key, inference service or analytics is needed. Serve over HTTP(S); module workers do not work reliably from `file://`. No external publishing is configured or performed.
+**Static output: `web/dist/`.** Deploy only the contents of that directory to a static HTTP(S) host. `base: './'` makes assets and worker bundles relative, including under a nested path such as `/evopaint/`. No server-side runtime, account, API key, inference service or analytics is needed. Serve over HTTP(S); module workers do not work reliably from `file://`. The app is published with public access on ChatGPT Sites; `.openai/hosting.json` records its Site identity and static build directory. The hosting checkout is separate from the historical repository, and only the production app files are deployed.
 
 ## In the studio
 
@@ -109,4 +113,4 @@ The browser scripts use `CHROMIUM_PATH` if set, `/usr/bin/chromium` if present, 
 - `test:built` serves `dist/` at `/evopaint/` and exercises Guided, Bloom and both race workers to verify relative asset paths in a production build.
 - Screenshots are in [`screenshots/`](screenshots/): [desktop](screenshots/desktop.png), [mobile](screenshots/mobile.png), [mobile studio viewport](screenshots/mobile-studio.png), [desktop race](screenshots/race-desktop.png), and [mobile race](screenshots/race-mobile.png).
 
-Remaining verification limits: Chromium was tested headlessly with real rendering and workers; Safari, Firefox, physical phones and an external static-host deployment were not tested. No external deployment or push to `master` was performed. Stained glass is not included; Guided, Classic, Soft Bloom, replay/export and the race are implemented.
+Publication: ChatGPT Sites confirmed a successful public deployment on 14 December 2026. A fresh request from this Cloud environment to the published domain was blocked by the outbound network allowlist (HTTP CONNECT 403); the request to add the hostname did not complete. The Cloud preview relay also timed out. Thus live-site browser verification remains incomplete, while the local production build and the desktop/mobile interactions above passed. Safari, Firefox and physical phones have not been tested. Nothing was pushed to `master`, and PR #1 remains unmerged. Stained glass is not included; Guided, Classic, Soft Bloom, replay/export and the race are implemented.
